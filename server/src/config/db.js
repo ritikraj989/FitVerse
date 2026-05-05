@@ -1,7 +1,11 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/fitverse';
+  const mongoURI = process.env.MONGO_URI;
+
+  if (!mongoURI) {
+    throw new Error('MONGO_URI environment variable is not set. Cannot connect to MongoDB.');
+  }
 
   const autoIndexEnv = String(process.env.MONGOOSE_AUTO_INDEX || '').toLowerCase();
   const autoIndex =
